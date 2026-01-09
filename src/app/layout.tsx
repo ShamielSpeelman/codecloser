@@ -10,6 +10,7 @@ import {
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { ConvexClientProvider } from "@/components/convex-client-provider";
 import { dark } from "@clerk/themes"
 
 const inter = Inter({
@@ -49,6 +50,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <ConvexClientProvider>
           <header>
           <SignedOut>
             <SignInButton />
@@ -62,7 +64,9 @@ export default function RootLayout({
             <UserButton />
           </SignedIn>
           </header>
+        
         {children}
+        </ConvexClientProvider>
         </ThemeProvider>
       </body>
     </html>
